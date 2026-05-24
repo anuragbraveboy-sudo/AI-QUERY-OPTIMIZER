@@ -3,8 +3,7 @@ import Editor from "@monaco-editor/react";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import { Zap, AlertTriangle, CheckCircle, Clock, Database, Loader, Flame, Sun, Moon, Download, History, X, Share2, Lightbulb } from "lucide-react";
 
-const GROQ_KEY = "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";
-
+const GROQ_KEY = import.meta.env.VITE_GROQ_API_KEY;
 const SAMPLE_QUERIES = [
   { label: "Slow JOIN", query: `SELECT u.name, u.email, o.total, p.name as product\nFROM users u\nJOIN orders o ON u.id = o.user_id\nJOIN products p ON o.product_id = p.id\nWHERE o.total > 100\nORDER BY o.total DESC;` },
   { label: "Missing Index", query: `SELECT * FROM employees\nWHERE department = 'Engineering'\nAND salary > 50000\nAND join_date > '2020-01-01';` },
